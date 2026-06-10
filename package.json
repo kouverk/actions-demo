@@ -2,9 +2,9 @@
   "name": "actions-demo",
   "version": "1.0.0",
   "description": "A tiny project to demonstrate GitHub Actions",
-  "type": "module",
-  "scripts": {
-    "test": "node --test"
-  },
+  "type": "module", 
+  "scripts" : {
+      "test": node --test
+   },  
   "license": "MIT"
 }
