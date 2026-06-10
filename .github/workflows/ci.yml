@@ -1,0 +1,37 @@
+# The name shown in the repo's "Actions" tab and in status checks on PRs.
+name: CI
+
+# ── WHEN does this run? ───────────────────────────────────────────────
+on:
+  push:
+    branches: [main]          # run on every push to main
+  pull_request:               # run on every PR (any branch targeting the repo)
+  workflow_dispatch:          # also add a manual "Run workflow" button in the UI
+
+# ── WHAT runs? ────────────────────────────────────────────────────────
+jobs:
+  test:                       # job id (you pick this name)
+    runs-on: ubuntu-latest    # GitHub spins up a fresh Ubuntu VM for this job
+
+    # A matrix runs this job once per value — here, three Node versions in parallel.
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+
+    steps:
+      # `uses:` pulls in a prebuilt action. checkout clones your repo into the VM.
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      # setup-node installs the requested Node version on the VM.
+      - name: Set up Node ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      # `run:` executes a shell command on the VM, in your repo's root.
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run tests
+        run: npm test
